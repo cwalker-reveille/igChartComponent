@@ -1,0 +1,26 @@
+{
+  "name": "igchart",
+  "version": "1.0.0",
+  "description": "IgChart Razor Pages Application",
+  "private": true,
+  "scripts": {
+    "build": "webpack",
+    "watch": "webpack --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@infragistics/igniteui-webcomponents-charts": "7.0.0",
+    "@infragistics/igniteui-webcomponents-core": "7.0.0",
+    "luxon": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.1",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.9.3",
+    "webpack": "^5.96.1",
+    "webpack-cli": "^6.0.1"
+  }
+}

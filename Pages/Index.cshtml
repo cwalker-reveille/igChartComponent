@@ -1,0 +1,14 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Chart Test";
+}
+
+<h1>Chart Test</h1>
+<div style="height:30em;width:60em;">
+    <igc-data-chart id="chart"name="chart" style="height:100%;width:100%;"></igc-data-chart>
+</div>
+
+@section Scripts {
+    <script src="~/js/app.js" asp-append-version="true"></script>
+}
