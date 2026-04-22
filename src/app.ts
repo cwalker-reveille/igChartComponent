@@ -65,8 +65,8 @@ class App {
         this.chart = null as any;
         this.legend = null as any;
         this.yAxis = null as any;
-        this.startDate = new Date(2026,2, 8, 2, 25, 0);
-        this.endDate = new Date(2026, 2, 8, 2, 55, 0);
+        this.startDate = new Date(2026,2, 8, 3, 25, 0);
+        this.endDate = new Date(2026, 2, 8, 3, 55, 0);
         this.initialize();
     }
 
