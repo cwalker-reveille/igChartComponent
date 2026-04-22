@@ -65,8 +65,8 @@ class App {
         this.chart = null as any;
         this.legend = null as any;
         this.yAxis = null as any;
-        this.startDate = new Date(2026,2, 8, 1, 25, 0);
-        this.endDate = new Date(2026, 2, 8, 1, 54, 0);
+        this.startDate = new Date(2026,2, 8, 2, 25, 0);
+        this.endDate = new Date(2026, 2, 8, 2, 55, 0);
         this.initialize();
     }
 
@@ -151,7 +151,6 @@ class App {
         
     }
     private createMetricDataSeries(dataSource: any, showXAxis: boolean, animate: boolean) {
-
         const xAxis = new IgcTimeXAxisComponent();
         xAxis.name = "METRICDATA"
         // xAxis.labelFormats = this.xAxisFormats();
@@ -159,9 +158,12 @@ class App {
         xAxis.minimumValue = this.startDate;
         xAxis.maximumValue = this.endDate;
         xAxis.useEnhancedIntervalManagement = true;
+        console.log('xAxis METRICDATA - minimumValue:', this.startDate.toISOString());
+        console.log('xAxis METRICDATA - maximumValue:', this.endDate.toISOString());
         xAxis.dataSource = dataSource;
         xAxis.labelVisibility = showXAxis ? Visibility.Visible: Visibility.Collapsed;
         this.chart.appendChild(xAxis);
+        console.log('xAxis METRICDATA added to Chart');
 
         var series = new IgcLineSeriesComponent();
         series.name = "METRICDATA";
@@ -190,9 +192,12 @@ class App {
         xAxis.dateTimeMemberPath = 'JSDate';
         xAxis.minimumValue = this.startDate;
         xAxis.maximumValue = this.endDate;
+        console.log('xAxis NEURALPROPHET - minimumValue:', this.startDate.toISOString());
+        console.log('xAxis NEURALPROPHET - maximumValue:', this.endDate.toISOString());
         xAxis.labelVisibility = showXAxis ? Visibility.Visible : Visibility.Collapsed;
         xAxis.dataSource = dataSource;
         this.chart.appendChild(xAxis);
+        console.log('xAxis NEURALPROPHET added to Chart');
 
         const series = new IgcRangeAreaSeriesComponent();
         series.highMemberPath = 'High';
@@ -245,8 +250,11 @@ class App {
         };
     }
     _bind() {
-        this.chart.appendChild(this.createNeuralProphetSeries(this.mappedModels['NP'], true, true));
-        this.chart.appendChild(this.createMetricDataSeries(this.metricData, false, true));
+      //  this.chart.appendChild(this.createMetricDataSeries(this.metricData, false, true));
+        const npSeries = this.createNeuralProphetSeries(this.mappedModels['NP'], true, true);
+        console.log('adding NUEROPROPHET series');
+        this.chart.appendChild(npSeries);
+        console.log('added NUEROPROPHET series');
 
     }
 }
